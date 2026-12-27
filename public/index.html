@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Krikbuzz Live | Cricket, in real time</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">K</span> KRIKBUZZ <b>LIVE</b></a><div class="top-actions"><span id="connection" class="connection"><i></i> Connecting</span><button id="loginBtn" class="btn btn-ghost">Login</button><button id="logoutBtn" class="btn btn-ghost hidden">Logout</button></div></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow"><span class="pulse"></span> ALWAYS LIVE · DEMO MATCH</p><h1>Every ball.<br><em>Every moment.</em></h1><p class="muted">Your AI-powered cricket match centre. Follow the action as it happens.</p></div><div class="hero-stats"><div><small>LIVE FEED</small><strong id="seqCount">—</strong><span>deliveries received</span></div><div><small>FORMAT</small><strong>T20</strong><span>simulated match</span></div></div></section>
+<section class="score-card">
+<div class="match-head"><span class="live-pill">● LIVE</span><span>DEMO MATCH · INNINGS <b id="innings">1</b></span><span class="match-tag">SIMULATED</span></div>
+<div class="teams"><div class="team"><div class="team-icon">CSK</div><div><h2 id="teamA">Chennai Super Kings</h2><small>Batting</small></div></div><div class="score"><strong id="score">0/0</strong><span id="overs">0.0 OVERS</span></div><div class="team team-right"><div><h2 id="teamB">Mumbai Indians</h2><small>Bowling</small></div><div class="team-icon blue">MI</div></div></div>
+<div class="score-footer"><span>RUN RATE <b id="rr">0.00</b></span><span>LEGAL BALLS <b id="legalBalls">0</b></span><span>LAST BALL <b id="lastBall">—</b></span></div>
+</section>
+<div class="content-grid">
+<section class="panel feed-panel"><div class="panel-title"><div><p class="eyebrow">THE ACTION</p><h2>Ball-by-ball</h2></div><span class="subtle">Newest first</span></div><div id="feed" class="feed"><div class="empty">Waiting for the first delivery…</div></div></section>
+<aside class="side-column">
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">PLAY THE GAME</p><h2>Over prediction</h2></div><span class="tag">FAN ZONE</span></div><p class="muted small" id="predictionHint">Sign in to predict the next over's total.</p><div class="buckets"><button data-bucket="0-5">0–5</button><button data-bucket="6-10">6–10</button><button data-bucket="11+">11+</button></div><button id="predictBtn" class="btn btn-primary full" disabled>Submit prediction</button><p id="predictionStatus" class="small muted"></p></section>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">COMMUNITY</p><h2>Fan leaderboard</h2></div></div><div id="leaderboard" class="leaderboard"><p class="muted small">No predictions scored yet.</p></div></section>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">MATCH INTELLIGENCE</p><h2>Ask the match</h2></div><span class="ai-tag">✦ AI</span></div><div id="answer" class="answer">Ask about the live match. Answers are grounded in stored match data.</div><form id="askForm" class="ask-form"><input id="question" placeholder="Who is the top scorer?" maxlength="500"><button class="send" aria-label="Ask question">➜</button></form></section>
+</aside></div>
+<div class="bottom-grid">
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">FAN COMMUNITY</p><h2>Live chat</h2></div><span class="subtle">5 messages / 10 sec</span></div><div id="chatMessages" class="chat-messages"><p class="muted small">Sign in to join the conversation.</p></div><form id="chatForm" class="ask-form"><input id="chatText" maxlength="300" placeholder="Share your match reaction…" disabled><button class="send" aria-label="Send message" disabled>➜</button></form></section>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">HOW IT WORKS</p><h2>Live match engine</h2></div></div><div class="feature-list"><p><b>01</b> Persistent, sequenced ball events</p><p><b>02</b> WebSocket live updates and replay</p><p><b>03</b> AI-assisted match intelligence</p></div></section>
+</div>
+<footer>KRiKBUZZ LIVE <span>Built for India AI Open · Demo match data is simulated</span></footer>
+</main>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><p class="eyebrow">WELCOME TO THE FAN ZONE</p><h2 id="authTitle">Sign in</h2><form id="authForm"><label>Name <input id="authName" placeholder="Your name" autocomplete="name"></label><label>Email <input id="authEmail" type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></label><button id="authSubmit" class="btn btn-primary full">Login</button></form><p id="authError" class="error"></p><button id="switchAuth" class="text-button">Create an account</button></div></div>
+<script src="/app.js"></script>
+</body></html>
