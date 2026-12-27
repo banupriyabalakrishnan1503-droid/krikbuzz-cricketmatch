@@ -23,7 +23,7 @@ const PORT = Number(process.env.PORT || 5000);
 const JWT_SECRET =
   process.env.JWT_SECRET || "development-only-change-this-secret";
 
-const DB_DIR = path.join(__dirname, "data");
+const DB_DIR = process.env.VERCEL ? "/tmp" : path.join(__dirname, "data");
 require("fs").mkdirSync(DB_DIR, { recursive: true });
 
 const db = new Database(path.join(DB_DIR, "krikbuzz.sqlite"));
